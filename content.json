@@ -1,0 +1,311 @@
+{
+  "hero": {
+    "title": "Make Your Grand Entry <span class=\"gold-gradient-text\">Unforgettable</span>",
+    "slider": [
+      "https://zybtugyyaggfwvrhxlfd.supabase.co/storage/v1/object/public/wedding-media/uploads/hero-bg.jpg",
+      "https://zybtugyyaggfwvrhxlfd.supabase.co/storage/v1/object/public/wedding-media/uploads/1-AMG-S63-2024-review.jpg",
+      "https://zybtugyyaggfwvrhxlfd.supabase.co/storage/v1/object/public/wedding-media/uploads/defender-wedding-v2.jpg",
+      "https://zybtugyyaggfwvrhxlfd.supabase.co/storage/v1/object/public/wedding-media/uploads/chrysler-300c-wedding.jpg"
+    ],
+    "subtitle": "Elegance . Royalty . Perfection",
+    "description": "Experience unparalleled prestige with Sri Lanka's largest luxury wedding fleet. From royal Mercedes-Benz S-Classes and Land Rover Defenders to matching bridesmaid & groom escort squads - driven by certified VIP chauffeurs across all 9 provinces."
+  },
+  "logo": "logo.jpg",
+  "fleet": {
+    "title": "Our 2026 Curated Luxury Fleet",
+    "vehicles": [
+      {
+        "id": 1787130292989,
+        "name": "Land Rover Defender",
+        "category": "Squad",
+        "badge": "VIP Luxury",
+        "price": "5000",
+        "priceUnit": "1",
+        "description": "1",
+        "image": "https://zybtugyyaggfwvrhxlfd.supabase.co/storage/v1/object/public/wedding-media/uploads/defender-wedding-v2.jpg",
+        "features": [],
+        "popular": false
+      },
+      {
+        "id": 1787129650653,
+        "name": "Land Rover Defenders",
+        "category": "Squad",
+        "badge": "VIP Luxury",
+        "price": "25000",
+        "priceUnit": "1",
+        "description": "1",
+        "image": "https://zybtugyyaggfwvrhxlfd.supabase.co/storage/v1/object/public/wedding-media/uploads/defender-wedding-v2.jpg",
+        "features": [],
+        "popular": false
+      },
+      {
+        "id": 1787128741451,
+        "name": "Toyota Land Cruiser",
+        "category": "SUV",
+        "badge": "VIP Luxury",
+        "price": "25000",
+        "priceUnit": "1",
+        "description": "1",
+        "image": "https://zybtugyyaggfwvrhxlfd.supabase.co/storage/v1/object/public/wedding-media/uploads/chrysler-300c-wedding.jpg",
+        "features": [],
+        "popular": true
+      },
+      {
+        "id": 1787128610391,
+        "name": "Toyota Land Cruiser Prado",
+        "category": "SUV",
+        "badge": "VIP Luxury",
+        "price": "25000",
+        "priceUnit": "1",
+        "description": "1",
+        "image": "https://zybtugyyaggfwvrhxlfd.supabase.co/storage/v1/object/public/wedding-media/uploads/defender-wedding-v2.jpg",
+        "features": [],
+        "popular": false
+      },
+      {
+        "id": 1787128423869,
+        "name": "Land Rover Defender",
+        "category": "SUV",
+        "badge": "VIP Luxury",
+        "price": "25000",
+        "priceUnit": "1",
+        "description": "1",
+        "image": "https://zybtugyyaggfwvrhxlfd.supabase.co/storage/v1/object/public/wedding-media/uploads/defender-wedding-v2.jpg",
+        "features": [],
+        "popular": false
+      },
+      {
+        "id": 1787127325230,
+        "name": "Mercedes-Benz C-Class",
+        "badge": "VIP Luxury",
+        "image": "https://zybtugyyaggfwvrhxlfd.supabase.co/storage/v1/object/public/wedding-media/uploads/1-AMG-S63-2024-review.jpg",
+        "price": "25000",
+        "popular": false,
+        "category": "Sedan",
+        "features": [],
+        "priceUnit": "1",
+        "description": "1"
+      }
+    ],
+    "description": "Handpicked prestige sedans, bold luxury SUVs, vintage heritage classics, and synchronized escort squads for your milestone day."
+  },
+  "stats": [
+    {
+      "icon": "fa-car-rear",
+      "label": "Luxury Vehicles Islandwide",
+      "value": "1,000+"
+    },
+    {
+      "icon": "fa-rings-wedding",
+      "label": "Weddings Celebrated",
+      "value": "1,850+"
+    },
+    {
+      "icon": "fa-users",
+      "label": "Monthly Visitors & Couples",
+      "value": "50,000+"
+    },
+    {
+      "icon": "fa-clock-check",
+      "label": "On-Time Arrival Record",
+      "value": "99.9%"
+    },
+    {
+      "icon": "fa-shield-halved",
+      "label": "Gov Registered (PVT Ltd)",
+      "value": "100%",
+      "highlight": true
+    }
+  ],
+  "company": {
+    "name": "Lucifer Weddings",
+    "regNo": "1245786931",
+    "tagline": "Sri Lanka's Premier Luxury Wedding Transportation & Squad Hire",
+    "legalName": "Team Lucifer (PVT) Ltd",
+    "fleetCount": "1,000+ Vehicles Islandwide",
+    "established": "2023",
+    "visitorProof": "50,000+ Monthly Visitors . 1,280+ Couples browsing this month"
+  },
+  "contact": {
+    "email": "info@luciferweddings.lk",
+    "hours": "24/7 Concierge Support",
+    "phone": "+94 70 000 0000",
+    "location": "Colombo, Kandy, Galle & Islandwide Coverage (All 9 Provinces)",
+    "whatsapp": "+94 70 000 0000",
+    "whatsappDirect": "94700000000"
+  },
+  "gallery": [
+    {
+      "id": 1787122154246,
+      "image": "https://zybtugyyaggfwvrhxlfd.supabase.co/storage/v1/object/public/wedding-media/uploads/hero-bg.jpg",
+      "title": "Lucifer Elite Wedding Moment",
+      "category": "Bridal Entry"
+    }
+  ],
+  "socials": {
+    "tiktok": "https://www.tiktok.com/@laxa_n?_r=1&_t=ZS-941dQh8SMlN",
+    "facebook": "https://www.facebook.com/share/18AAzAD1Lb/?mibextid=wwXIfr",
+    "whatsapp": "https://wa.me/94700000000",
+    "instagram": "https://www.instagram.com/lucifer_weddings?igsh=YmU2YndnZmsyMmFy"
+  },
+  "services": [
+    {
+      "id": "full-day",
+      "icon": "fa-car-side",
+      "title": "Full Wedding Day Chauffeuring",
+      "description": "Comprehensive 8 to 12-hour itinerary logistics covering home pickup, church/poruwa ceremony, scenic photo shoots, and reception entry."
+    },
+    {
+      "id": "floral-decor",
+      "icon": "fa-wand-magic-sparkles",
+      "title": "Bespoke Floral & Ribbon Decor",
+      "description": "Customized car floral arrangements and premium silk ribbons handcrafted to harmonize with your wedding color theme and attire."
+    },
+    {
+      "id": "vip-chauffeur",
+      "icon": "fa-user-tie",
+      "title": "Certified White-Glove VIP Chauffeur",
+      "description": "Impeccably dressed, highly trained, courteous drivers with route-planning expertise ensuring safe, timely, and VIP treatment."
+    },
+    {
+      "id": "squad-convoy",
+      "icon": "fa-arrows-split-up-and-left",
+      "title": "VIP Squad & Convoy Escorts",
+      "description": "Multi-car formations for groom squads, bridesmaids, and international wedding parties across Sri Lanka with synchronized timing."
+    },
+    {
+      "id": "destination",
+      "icon": "fa-map-location-dot",
+      "title": "Islandwide Destination Weddings",
+      "description": "Coverage across Colombo, Bentota, Kandy, Galle, Nuwara Eliya, Hambantota, Negombo, and all remote scenic wedding destinations."
+    },
+    {
+      "id": "honeymoon-transfer",
+      "icon": "fa-plane-departure",
+      "title": "Airport & Honeymoon Getaway",
+      "description": "Seamless transition from reception to airport or honeymoon villa in peaceful luxury with ample luggage capacity and VIP comfort."
+    }
+  ],
+  "settings": {
+    "supabase": {
+      "url": "https://zybtugyyaggfwvrhxlfd.supabase.co",
+      "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5YnR1Z3l5YWdnZnd2cmh4bGZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ3MzUzMDQsImV4cCI6MjExMDMxMTMwNH0.JxOLjesCJAadZefW8-gCqkCqTKiUsm5h-rob2LZzJ74"
+    },
+    "useFirebase": true,
+    "useSupabase": true,
+    "firebaseConfig": {
+      "apiKey": "AIzaSyAGQpvFnHy804IB1bVMBgqxNBALtIe0nQQ",
+      "authDomain": "lucifer-weddings-deploy.firebaseapp.com",
+      "projectId": "lucifer-weddings-deploy",
+      "storageBucket": "lucifer-weddings-deploy.firebasestorage.app",
+      "messagingSenderId": "538078543528",
+      "appId": "1:538078543528:web:8c34b939fa927d291bcc9d",
+      "measurementId": "G-28WNXS6BD9"
+    }
+  },
+  "testimonials": [
+    {
+      "car": "Chrysler 300C Luxury Limousine Style",
+      "date": "eee",
+      "text": "eeee",
+      "names": "eee",
+      "venue": "ee",
+      "rating": 5,
+      "source": "web_portal",
+      "status": "approved",
+      "avatar_url": ""
+    },
+    {
+      "car": "Mercedes-Benz S-Class",
+      "date": "January 2026",
+      "text": "Lucifer Weddings made our wedding day completely magical. The S-Class was pristine, decorated beautifully, and the chauffeur arrived 30 minutes early. Truly 5-star service!",
+      "names": "Kasun & Sanduni",
+      "venue": "Shangri-La, Colombo",
+      "rating": 5
+    },
+    {
+      "car": "Land Rover Defender 110",
+      "date": "February 2026",
+      "text": "The Defender entry stunned all our guests in Kandy! Smooth coordination from booking to drop-off. The best wedding car company in Sri Lanka without a doubt.",
+      "names": "Dr. Roshan & Dilini",
+      "venue": "Earl's Regency, Kandy",
+      "rating": 5
+    },
+    {
+      "car": "Chrysler 300C (White)",
+      "date": "March 2026",
+      "text": "The Chrysler 300C was spotless and gave Amanda so much room for her bridal gown. The floral setup matched our theme 100%. Highly recommended!",
+      "names": "Heshan & Amanda",
+      "venue": "Jetwing Lighthouse, Galle",
+      "rating": 5
+    }
+  ],
+  "calculatorRates": {
+    "addons": [
+      {
+        "id": "bridesmaid-van",
+        "label": "Luxury Bridesmaid Van / Escort (+ LKR 28,000)",
+        "price": 28000
+      },
+      {
+        "id": "groom-escort",
+        "label": "Groom Squad Escort Car (+ LKR 22,000)",
+        "price": 22000
+      },
+      {
+        "id": "champagne-setup",
+        "label": "Bridal Toast & Luxury Refreshment Box (+ LKR 8,000)",
+        "price": 8000
+      },
+      {
+        "id": "red-carpet",
+        "label": "VIP Red Carpet Entry Runner (+ LKR 4,500)",
+        "price": 4500
+      }
+    ],
+    "durations": [
+      {
+        "id": "4h",
+        "label": "4 Hours (Half Day / Reception Only)",
+        "multiplier": 0.65
+      },
+      {
+        "id": "8h",
+        "label": "8 Hours (Standard Wedding Day)",
+        "multiplier": 1
+      },
+      {
+        "id": "12h",
+        "label": "12 Hours (Full Day + Extended Photoshoot)",
+        "multiplier": 1.35
+      },
+      {
+        "id": "24h",
+        "label": "Full 24-Hour VIP Package",
+        "multiplier": 2.1
+      }
+    ],
+    "decorThemes": [
+      {
+        "id": "classic-white",
+        "label": "Classic Snow White & Satin Ribbons",
+        "price": 0
+      },
+      {
+        "id": "royal-gold",
+        "label": "Imperial Gold & Champagne Flora",
+        "price": 5000
+      },
+      {
+        "id": "crimson-velvet",
+        "label": "Royal Crimson Roses & Dark Accents",
+        "price": 6000
+      },
+      {
+        "id": "tropical-luxury",
+        "label": "Emerald Tropical Luxury & Orchids",
+        "price": 7500
+      }
+    ]
+  }
+}

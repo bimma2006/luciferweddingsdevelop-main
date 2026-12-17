@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Control Suite | Lucifer Weddings</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg">
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Admin Stylesheet -->
+  <link rel="stylesheet" href="css/admin.css?v=20261217_admin_launch1">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       LOGIN GATEWAY (AUTHENTICATION OVERLAY)
+       ========================================================================== -->
+  <div class="admin-login-overlay" id="loginOverlay">
+    <div class="login-card">
+      <img src="logo.jpg" alt="Lucifer Weddings" class="login-logo-img" onerror="this.src='hero-bg.jpg'">
+      <h2 class="login-title">LUCIFER <span>WEDDINGS</span></h2>
+      <p class="login-subtitle">Sign in with the verified Firebase admin account.</p>
+
+      <form id="loginForm">
+        <div class="form-group" style="text-align: left;">
+          <label class="form-label">Firebase Auth Email</label>
+          <input type="email" id="adminEmail" class="form-control" placeholder="Authorized admin email" autocomplete="username" required>
+        </div>
+
+        <div class="form-group" style="text-align: left; margin-bottom: 1.75rem;">
+          <label class="form-label">Firebase Auth Password</label>
+          <input type="password" id="adminPassword" class="form-control" placeholder="Enter your Firebase Auth password" autocomplete="current-password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.85rem; font-size: 0.95rem;">
+          <i class="fa-solid fa-lock-open"></i> Authenticate & Enter Suite
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       ADMIN APP LAYOUT
+       ========================================================================== -->
+  <div class="admin-app">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-header">
+        <img src="logo.jpg" alt="Logo" class="sidebar-logo" id="sidebarLogo" onerror="this.src='hero-bg.jpg'">
+        <div>
+          <div class="sidebar-brand-name">LUCIFER</div>
+          <div class="sidebar-brand-sub">CONTROL SUITE</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-category-label">Overview</div>
+        <a class="sidebar-item active" data-tab="dashboard">
+          <div class="sidebar-item-left">
+            <i class="fa-solid fa-gauge-high"></i>
+            <span>Dashboard</span>
+          </div>
+        </a>
+
+        <div class="nav-category-label">Content & Media</div>
+        <a class="sidebar-item" data-tab="hero">
+          <div class="sidebar-item-left">
+            <i class="fa-solid fa-images"></i>
+            <span>Hero & Slider</span>
+          </div>
+        </a>
+
+        <a class="sidebar-item" data-tab="fleet">
+          <div class="sidebar-item-left">
+            <i class="fa-solid fa-car-side"></i>
+            <span>Fleet & Vehicles</span>
+          </div>
+        </a>
+
+        <a class="sidebar-item" data-tab="gallery">
+          <div class="sidebar-item-left">
+            <i class="fa-solid fa-camera-retro"></i>
+            <span>Photo Gallery</span>
+          </div>
+        </a>
+
+        <a class="sidebar-item" data-tab="services">
+          <div class="sidebar-item-left">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Bespoke Services</span>
+          </div>
+        </a>
+
+        <a class="sidebar-item" data-tab="calculator">
+          <div class="sidebar-item-left">
+            <i class="fa-solid fa-calculator"></i>
+            <span>Calculator & Rates</span>
+          </div>
+        </a>
+
+        <a class="sidebar-item" data-tab="testimonials">
+          <div class="sidebar-item-left">
+            <i class="fa-solid fa-star"></i>
+            <span>Stories & Reviews</span>
+          </div>
+        </a>
+
+        <div class="nav-category-label">Leads & Brand</div>
+        <a class="sidebar-item" data-tab="inquiries">
+          <div class="sidebar-item-left">
+            <i class="fa-solid fa-inbox"></i>
+            <span>Inquiries & Leads</span>
+          </div>
+          <span class="sidebar-badge" id="sidebarInquiriesBadge" style="display: none;">0</span>
+        </a>
+
+        <a class="sidebar-item" data-tab="live-qa">
+          <div class="sidebar-item-left">
+            <i class="fa-solid fa-comments"></i>
+            <span>Live Q&amp;A</span>
+          </div>
+          <span class="sidebar-badge" id="sidebarQaBadge" style="display: none;">0</span>
+        </a>
+
+        <a class="sidebar-item" data-tab="contact">
+          <div class="sidebar-item-left">
+            <i class="fa-solid fa-address-book"></i>
+            <span>Contact & Social</span>
+          </div>
+        </a>
+
+        <a class="sidebar-item" data-tab="company">
+          <div class="sidebar-item-left">
+            <i class="fa-solid fa-building-shield"></i>
+            <span>Stats & Branding</span>
+          </div>
+        </a>
+
+        <a class="sidebar-item" data-tab="settings">
+          <div class="sidebar-item-left">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings & Backup</span>
+          </div>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" target="_blank" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.4rem 0.75rem;">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Site
+        </a>
+        <button type="button" class="btn btn-danger btn-icon" id="logoutBtn" title="Logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="admin-main">
+      
+      <!-- Top Navigation Bar -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-mobile-toggle" id="adminMobileToggle" aria-label="Toggle Sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="page-breadcrumb">
+            <h1 id="currentPageTitle">Dashboard</h1>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="save-status-badge" id="saveIndicator">
+            <span class="status-dot"></span>
+            <span>Saved & Live</span>
+          </div>
+          <a href="index.html" target="_blank" class="btn btn-secondary" style="font-size: 0.85rem;">
+            <i class="fa-solid fa-globe"></i> View Website
+          </a>
+        </div>
+      </header>
+
+      <!-- Content Views -->
+      <div class="admin-content">
+        
+        <!-- ==================================================================
+             TAB 1: DASHBOARD OVERVIEW
+             ================================================================== -->
+        <div class="tab-pane active" id="tab-dashboard">
+          <div class="grid-4" style="margin-bottom: 2rem;">
+            <div class="dash-stat-card">
+              <div class="dash-stat-icon"><i class="fa-solid fa-car-rear"></i></div>
+              <div>
+                <div class="dash-stat-val" id="dashFleetCount">0</div>
+                <div class="dash-stat-label">Luxury Vehicles</div>
+              </div>
+            </div>
+
+            <div class="dash-stat-card">
+              <div class="dash-stat-icon"><i class="fa-solid fa-camera-retro"></i></div>
+              <div>
+                <div class="dash-stat-val" id="dashGalleryCount">0</div>
+                <div class="dash-stat-label">Gallery Shoots</div>
+              </div>
+            </div>
+
+            <div class="dash-stat-card">
+              <div class="dash-stat-icon"><i class="fa-solid fa-images"></i></div>
+              <div>
+                <div class="dash-stat-val" id="dashSliderCount">0</div>
+                <div class="dash-stat-label">Hero Slides</div>
+              </div>
+            </div>
+
+            <div class="dash-stat-card">
+              <div class="dash-stat-icon" style="background: rgba(16, 185, 129, 0.12); color: #10b981; border-color: rgba(16, 185, 129, 0.3);">
+                <i class="fa-solid fa-inbox"></i>
+              </div>
+              <div>
+                <div class="dash-stat-val" id="dashInquiriesCount">0</div>
+                <div class="dash-stat-label">Customer Leads</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions & Direct Upload Banner -->
+          <div class="admin-card">
+            <div class="card-header">
+              <div>
+                <h3><i class="fa-solid fa-bolt"></i> Quick Photo Uploads from Device Gallery</h3>
+                <p>Select or drag any image file from your computer or phone to update website photos instantly.</p>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label class="form-label"><i class="fa-solid fa-image"></i> Upload Hero Slider Photo</label>
+                <div class="image-upload-zone" id="dashHeroDropZone" onclick="document.getElementById('heroFileInput').click()">
+                  <div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                  <div class="upload-text">Click or Drag Photo from Gallery</div>
+                  <div class="upload-sub">Supports JPG, PNG, WebP (High Resolution)</div>
+                </div>
+              </div>
+              <div>
+                <label class="form-label"><i class="fa-solid fa-camera"></i> Upload Wedding Showcase Photo</label>
+                <div class="image-upload-zone" id="dashGalleryDropZone" onclick="document.getElementById('galleryFileInput').click()">
+                  <div class="upload-icon"><i class="fa-solid fa-photo-film"></i></div>
+                  <div class="upload-text">Add to Wedding Photo Gallery</div>
+                  <div class="upload-sub">Auto-optimizes and adds to live showcase</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             TAB 2: HERO & SLIDER
+             ================================================================== -->
+        <div class="tab-pane" id="tab-hero">
+          <div class="admin-card">
+            <div class="card-header">
+              <div>
+                <h3><i class="fa-solid fa-images"></i> Hero Slider Photos</h3>
+                <p>Upload, reorder, or remove images that display in the animated hero header slider on the front page.</p>
+              </div>
+            </div>
+
+            <!-- Upload Zone -->
+            <div class="image-upload-zone" id="heroDropZone">
+              <input type="file" id="heroFileInput" class="file-hidden-input" accept="image/*">
+              <div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+              <div class="upload-text">Drop Hero Slide Photo Here or Click to Select from Device Gallery</div>
+              <div class="upload-sub">Recommended resolution: 1920x1080 (Landscape format)</div>
+            </div>
+
+            <!-- Slider Grid -->
+            <div class="image-cards-grid" id="heroSliderGrid">
+              <!-- Rendered by js/admin.js -->
+            </div>
+          </div>
+
+          <!-- Hero Text Content -->
+          <div class="admin-card">
+            <div class="card-header">
+              <div>
+                <h3><i class="fa-solid fa-pen-nib"></i> Hero Section Headlines & Copy</h3>
+                <p>Customize the headline texts and visitor badge displayed on the hero section.</p>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="saveHeroTexts()">
+                <i class="fa-solid fa-floppy-disk"></i> Save Hero Texts
+              </button>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Subtitle / Badge Pill</label>
+                <input type="text" class="form-control" id="heroSubtitleInput">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Live Visitor Counter Banner Text</label>
+                <input type="text" class="form-control" id="heroVisitorProofInput">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Main Heading (HTML tags supported)</label>
+              <input type="text" class="form-control" id="heroTitleInput">
+              <div class="form-hint">Tip: Wrap highlighted words with &lt;span class="gold-gradient-text"&gt;...&lt;/span&gt; for golden shimmer.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Hero Paragraph Description</label>
+              <textarea class="form-control" id="heroDescInput"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             TAB 3: FLEET & VEHICLES
+             ================================================================== -->
+        <div class="tab-pane" id="tab-fleet">
+          <div class="admin-card">
+            <div class="card-header">
+              <div>
+                <h3><i class="fa-solid fa-car-side"></i> 2026 Curated Luxury Fleet</h3>
+                <p>Manage luxury wedding vehicles, upload high-res car photos from gallery, and set hourly/package rates.</p>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="openVehicleModal()">
+                <i class="fa-solid fa-plus"></i> Add New Vehicle
+              </button>
+            </div>
+
+            <div id="adminFleetList">
+              <!-- Rendered by js/admin.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             TAB 4: PHOTO GALLERY
+             ================================================================== -->
+        <div class="tab-pane" id="tab-gallery">
+          <div class="admin-card">
+            <div class="card-header">
+              <div>
+                <h3><i class="fa-solid fa-camera-retro"></i> Wedding Showcase Photo Gallery</h3>
+                <p>Upload photos directly from your device gallery to showcase real weddings, bridal entries, and convoys.</p>
+              </div>
+            </div>
+
+            <!-- Gallery Upload Form -->
+            <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem;">
+              <div class="grid-2" style="margin-bottom: 1rem;">
+                <div>
+                  <label class="form-label">Photo Caption / Title</label>
+                  <input type="text" class="form-control" id="galleryNewTitle" placeholder="e.g. Shangri-La Grand S-Class Entry">
+                </div>
+                <div>
+                  <label class="form-label">Category Tag</label>
+                  <select class="form-control" id="galleryNewCategory">
+                    <option value="Bridal Entry">Bridal Entry</option>
+                    <option value="VIP Convoy">VIP Convoy</option>
+                    <option value="Luxury Interior">Luxury Interior</option>
+                    <option value="Couple Shoot">Couple Shoot</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="image-upload-zone" id="galleryDropZone">
+                <input type="file" id="galleryFileInput" class="file-hidden-input" accept="image/*">
+                <div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                <div class="upload-text">Select Photo from Device Gallery to Add</div>
+                <div class="upload-sub">Image is added to live website gallery immediately</div>
+              </div>
+            </div>
+
+            <div class="image-cards-grid" id="adminGalleryGrid">
+              <!-- Rendered by js/admin.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             TAB 5: SERVICES
+             ================================================================== -->
+        <div class="tab-pane" id="tab-services">
+          <div class="admin-card">
+            <div class="card-header">
+              <div>
+                <h3><i class="fa-solid fa-wand-magic-sparkles"></i> Bespoke Wedding Services</h3>
+                <p>Edit service titles, FontAwesome icon identifiers, and descriptions.</p>
+              </div>
+              <button type="button" class="btn btn-secondary" onclick="addNewService()">
+                <i class="fa-solid fa-plus"></i> Add Service
+              </button>
+            </div>
+
+            <div id="adminServicesList">
+              <!-- Rendered by js/admin.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             TAB 6: CALCULATOR & RATES
+             ================================================================== -->
+        <div class="tab-pane" id="tab-calculator">
+          <div class="admin-card">
+            <div class="card-header">
+              <div>
+                <h3><i class="fa-solid fa-calculator"></i> Package Calculator & Pricing Multipliers</h3>
+                <p>Fine-tune package duration multipliers, bespoke floral decor options, and add-on rates.</p>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="saveCalculatorRates()">
+                <i class="fa-solid fa-floppy-disk"></i> Save Pricing Settings
+              </button>
+            </div>
+
+            <h4 style="font-size: 0.95rem; color: var(--gold-light); margin-bottom: 1rem;">1. Duration Multipliers</h4>
+            <div id="adminCalcDurations" style="margin-bottom: 1.75rem;"></div>
+
+            <h4 style="font-size: 0.95rem; color: var(--gold-light); margin-bottom: 1rem;">2. Floral Decor Themes</h4>
+            <div id="adminCalcThemes" style="margin-bottom: 1.75rem;"></div>
+
+            <h4 style="font-size: 0.95rem; color: var(--gold-light); margin-bottom: 1rem;">3. VIP Add-ons</h4>
+            <div id="adminCalcAddons"></div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             TAB 7: TESTIMONIALS & REVIEWS
+             ================================================================== -->
+        <div class="tab-pane" id="tab-testimonials">
+          <div class="admin-card">
+            <div class="card-header">
+              <div>
+                <h3><i class="fa-solid fa-star"></i> Real Couple Stories & Reviews</h3>
+                <p>Manage customer wedding feedback, venues, and luxury cars hired.</p>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="addNewTestimonial()">
+                <i class="fa-solid fa-plus"></i> Add Review
+              </button>
+            </div>
+
+            <div id="adminTestimonialsList">
+              <!-- Rendered by js/admin.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             TAB 8: INQUIRIES & LEADS INBOX
+             ================================================================== -->
+        <div class="tab-pane" id="tab-inquiries">
+          <div class="admin-card">
+            <div class="card-header">
+              <div>
+                <h3><i class="fa-solid fa-inbox"></i> Customer Booking Inquiries & Leads</h3>
+                <p>Quotes and booking inquiries submitted by visitors from the website form.</p>
+              </div>
+              <div style="display: flex; gap: 0.5rem;">
+                <button type="button" class="btn btn-secondary" onclick="exportInquiriesCSV()">
+                  <i class="fa-solid fa-file-csv"></i> Export CSV
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="loadInquiries()">
+                  <i class="fa-solid fa-arrows-rotate"></i> Refresh
+                </button>
+              </div>
+            </div>
+
+            <!-- Filters -->
+            <div style="display: flex; gap: 0.5rem; margin-bottom: 1.25rem;">
+              <button type="button" class="btn btn-secondary" onclick="filterInquiries('all')">All Inquiries</button>
+              <button type="button" class="btn btn-secondary" style="color: #fbbf24;" onclick="filterInquiries('pending')">Pending</button>
+              <button type="button" class="btn btn-secondary" style="color: #60a5fa;" onclick="filterInquiries('contacted')">Contacted</button>
+              <button type="button" class="btn btn-secondary" style="color: #34d399;" onclick="filterInquiries('confirmed')">Confirmed</button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Couple Name & Phone</th>
+                    <th>Requested Vehicle</th>
+                    <th>Date & City</th>
+                    <th>Status</th>
+                    <th>Received At</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="inquiriesTableBody">
+                  <!-- Rendered by js/admin.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live visitor questions -->
+        <div class="tab-pane" id="tab-live-qa">
+          <div class="admin-card">
+            <div class="card-header">
+              <div>
+                <h3><i class="fa-solid fa-comments"></i> Live Questions &amp; Answers</h3>
+                <p>Review visitor questions and publish replies to the public Q&amp;A section.</p>
+              </div>
+            </div>
+            <div id="adminQaStatus" role="status" aria-live="polite" style="color:#999; margin-bottom:1rem;">Sign in to load questions.</div>
+            <div id="adminQaList" style="display:grid; gap:1rem;"></div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             TAB 9: CONTACT & SOCIAL
+             ================================================================== -->
+        <div class="tab-pane" id="tab-contact">
+          <div class="admin-card">
+            <div class="card-header">
+              <div>
+                <h3><i class="fa-solid fa-address-book"></i> Official Contact & Social Media Links</h3>
+                <p>Update phone numbers, WhatsApp lines, email, physical locations, and official social media handles.</p>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="saveContactSettings()">
+                <i class="fa-solid fa-floppy-disk"></i> Save Contact Details
+              </button>
+            </div>
+
+            <div class="grid-3">
+              <div class="form-group">
+                <label class="form-label">Hotline Phone</label>
+                <input type="text" class="form-control" id="contactPhoneInput">
+              </div>
+              <div class="form-group">
+                <label class="form-label">WhatsApp Display Number</label>
+                <input type="text" class="form-control" id="contactWaInput">
+              </div>
+              <div class="form-group">
+                <label class="form-label">WhatsApp Direct Digits (e.g. 94700000000)</label>
+                <input type="text" class="form-control" id="contactWaDirectInput">
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Official Email Address</label>
+                <input type="email" class="form-control" id="contactEmailInput">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Concierge Hours</label>
+                <input type="text" class="form-control" id="contactHoursInput">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Location / Coverage Scope</label>
+              <input type="text" class="form-control" id="contactLocationInput">
+            </div>
+
+            <h4 style="font-size: 0.95rem; color: var(--gold-light); margin: 1.5rem 0 1rem 0;">Social Media Links</h4>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label"><i class="fa-brands fa-facebook" style="color: #1877f2;"></i> Facebook Page URL</label>
+                <input type="text" class="form-control" id="socialFbInput">
+              </div>
+              <div class="form-group">
+                <label class="form-label"><i class="fa-brands fa-tiktok" style="color: #ee1d52;"></i> TikTok Profile URL</label>
+                <input type="text" class="form-control" id="socialTiktokInput">
+              </div>
+              <div class="form-group">
+                <label class="form-label"><i class="fa-brands fa-instagram" style="color: #e4405f;"></i> Instagram Profile URL</label>
+                <input type="text" class="form-control" id="socialInstaInput">
+              </div>
+              <div class="form-group">
+                <label class="form-label"><i class="fa-brands fa-whatsapp" style="color: #25d366;"></i> WhatsApp Link</label>
+                <input type="text" class="form-control" id="socialWaInput">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             TAB 10: COMPANY INFO & STATS
+             ================================================================== -->
+        <div class="tab-pane" id="tab-company">
+          <div class="admin-card">
+            <div class="card-header">
+              <div>
+                <h3><i class="fa-solid fa-building-shield"></i> Legal Company Info & Brand Emblem</h3>
+                <p>Manage company legal name, registration number, tagline, and brand logo.</p>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="saveCompanyInfo()">
+                <i class="fa-solid fa-floppy-disk"></i> Save Branding Info
+              </button>
+            </div>
+
+            <!-- Logo Upload -->
+            <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; padding: 1rem; background: rgba(255,255,255,0.02); border-radius: 12px;">
+              <img src="logo.jpg" alt="Logo" id="logoPreviewImg" style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--gold-primary); object-fit: cover;">
+              <div style="flex: 1;">
+                <label class="form-label">Brand Emblem / Logo</label>
+                <div class="image-upload-zone" id="logoDropZone" style="padding: 1rem;">
+                  <input type="file" id="logoFileInput" class="file-hidden-input" accept="image/*">
+                  <div class="upload-text" style="font-size: 0.85rem;"><i class="fa-solid fa-cloud-arrow-up"></i> Upload New Logo from Gallery</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Brand Name</label>
+                <input type="text" class="form-control" id="compNameInput">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Legal Name (PVT Ltd)</label>
+                <input type="text" class="form-control" id="compLegalInput">
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Business Registration Number</label>
+                <input type="text" class="form-control" id="compRegInput">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Year Established</label>
+                <input type="text" class="form-control" id="compEstInput">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Official Tagline</label>
+              <input type="text" class="form-control" id="compTaglineInput">
+            </div>
+
+            <h4 style="font-size: 0.95rem; color: var(--gold-light); margin: 1.5rem 0 1rem 0;">Stats Counter Bar (Trust Metrics)</h4>
+            <div id="adminStatsList"></div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             TAB 11: SETTINGS & BACKUP
+             ================================================================== -->
+            <!-- Supabase Cloud Integration -->
+            <div class="admin-card">
+              <div class="card-header">
+                <div>
+                  <h3><i class="fa-solid fa-cloud" style="color: #3ecf8e;"></i> Supabase Cloud Database & Storage</h3>
+                  <p>Connect your live Supabase project for real-time PostgreSQL database sync and cloud image hosting.</p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Supabase Project URL</label>
+                <input type="url" class="form-control" id="supabaseUrlInput" placeholder="https://yourproject.supabase.co">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Supabase Anon (Public API) Key</label>
+                <input type="password" class="form-control" id="supabaseKeyInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
+              </div>
+
+              <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.25rem;">
+                <button type="button" class="btn btn-primary" onclick="saveSupabaseSettings()">
+                  <i class="fa-solid fa-floppy-disk"></i> Save Credentials
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="testSupabaseConnection()">
+                  <i class="fa-solid fa-plug"></i> Test Connection
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="syncAllToSupabase()">
+                  <i class="fa-solid fa-cloud-arrow-up"></i> Sync All Data to Supabase
+                </button>
+              </div>
+
+              <div style="margin-top: 1.25rem; padding: 0.85rem; background: rgba(62, 207, 142, 0.08); border: 1px solid rgba(62, 207, 142, 0.25); border-radius: 8px; font-size: 0.8rem; color: #d1d5db;">
+                <strong style="color: #3ecf8e;"><i class="fa-solid fa-circle-info"></i> Setup Tip:</strong> Run the <code>supabase_schema.sql</code> script in your Supabase SQL Editor to automatically configure your tables, storage buckets, and public policies.
+              </div>
+            </div>
+
+            <!-- Password Management -->
+            <div class="admin-card">
+              <div class="card-header">
+                <div>
+                  <h3><i class="fa-solid fa-key"></i> Firebase Auth Password</h3>
+                  <p>Change the password for your signed-in Firebase Authentication account.</p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Current Firebase Auth Password</label>
+                <input type="password" class="form-control" id="currentAdminPass" placeholder="Enter current password">
+              </div>
+              <div class="form-group">
+                <label class="form-label">New Password</label>
+                <input type="password" class="form-control" id="newAdminPass" placeholder="At least 6 characters">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Confirm New Password</label>
+                <input type="password" class="form-control" id="confirmAdminPass" placeholder="Re-type new password">
+              </div>
+
+              <button type="button" class="btn btn-primary" onclick="changeAdminPassword()">
+                <i class="fa-solid fa-shield-halved"></i> Update Password
+              </button>
+            </div>
+
+            <!-- Backup & Restore -->
+            <div class="admin-card">
+              <div class="card-header">
+                <div>
+                  <h3><i class="fa-solid fa-database"></i> JSON Backup & Data Restore</h3>
+                  <p>Export complete website data snapshot or restore from an earlier backup.</p>
+                </div>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div>
+                  <label class="form-label">1. Download Complete Backup</label>
+                  <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="downloadContentBackup()">
+                    <i class="fa-solid fa-download"></i> Download content.json Backup
+                  </button>
+                </div>
+
+                <div>
+                  <label class="form-label">2. Restore from Backup File</label>
+                  <label class="btn btn-secondary" style="width: 100%; cursor: pointer;">
+                    <i class="fa-solid fa-upload"></i> Choose Backup JSON File
+                    <input type="file" accept=".json" style="display: none;" onchange="restoreContentFromFile(event)">
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ==========================================================================
+       VEHICLE MODAL (ADD / EDIT)
+       ========================================================================== -->
+  <div class="admin-modal-overlay" id="vehicleModal">
+    <div class="admin-modal-box">
+      <div class="modal-header-row">
+        <h3 id="vehicleModalTitle" style="font-size: 1.2rem; color: #fff;">Add Luxury Vehicle</h3>
+        <button type="button" class="btn btn-secondary btn-icon" onclick="closeVehicleModal()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="vehicleForm" onsubmit="saveVehicleFromModal(event)">
+        <!-- Vehicle Photo Upload -->
+        <div class="form-group">
+          <label class="form-label"><i class="fa-solid fa-camera"></i> Vehicle Image (Select from Gallery / Device)</label>
+          <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 0.75rem;">
+            <img id="modalVehicleImgPreview" src="1-AMG-S63-2024-review.jpg" alt="Preview" style="width: 120px; height: 80px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-color);">
+            <div style="flex: 1;">
+              <label class="btn btn-secondary" style="cursor: pointer; width: 100%; font-size: 0.85rem;">
+                <i class="fa-solid fa-image"></i> Select Photo from Gallery
+                <input type="file" accept="image/*" style="display: none;" onchange="handleVehicleModalImgChange(this.files[0])">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Vehicle Name</label>
+            <input type="text" class="form-control" id="carNameInput" placeholder="e.g. Mercedes-Benz S-Class S63" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category / Car Type</label>
+            <select class="form-control" id="carCategoryInput" required>
+              <option value="Sedan">Sedan (Presidential Luxury)</option>
+              <option value="Convertible">Convertible / Cabriolet (Open-Top Bridal Entry)</option>
+              <option value="SUV">SUV (Commanding Luxury & Defender)</option>
+              <option value="Coupe">Coupe / Sports Luxury</option>
+              <option value="Squad">Squad (Multi-Car Convoy & Escort)</option>
+              <option value="Vintage">Vintage & Classic Heritage</option>
+              <option value="Limousine">Limousine (Presidential Stretch)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label">Badge / Pill Tag</label>
+            <input type="text" class="form-control" id="carBadgeInput" placeholder="e.g. Presidential VIP">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Price (LKR)</label>
+            <input type="text" class="form-control" id="carPriceInput" placeholder="e.g. 25,000" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Rate Unit</label>
+            <input type="text" class="form-control" id="carPriceUnitInput" placeholder="e.g. LKR / hr or Package" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-control" id="carDescInput" placeholder="Vehicle luxury features and comfort details..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Features (comma separated)</label>
+          <input type="text" class="form-control" id="carFeaturesInput" placeholder="Executive Rear Lounge, High-Performance A/C, VIP Chauffeur, Red Carpet">
+        </div>
+
+        <div class="form-group" style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;">
+          <input type="checkbox" id="carPopularInput" style="width: 18px; height: 18px; accent-color: var(--gold-primary);">
+          <label for="carPopularInput" class="form-label" style="margin: 0; cursor: pointer;">Feature as Most Popular / Presidential Choice</label>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+          <button type="button" class="btn btn-secondary" onclick="closeVehicleModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-check"></i> Save Vehicle
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       LUXURY ACTION CONFIRMATION MODAL
+       ========================================================================== -->
+  <div class="admin-modal-overlay" id="customConfirmModal">
+    <div class="admin-modal-box confirm-dialog-box" style="max-width: 460px; text-align: center; padding: 2.25rem 2rem;">
+      <!-- Glowing Animated Icon Box -->
+      <div class="confirm-icon-wrapper" id="confirmModalIconBox">
+        <div class="confirm-icon-pulse"></div>
+        <i class="fa-solid fa-trash-can confirm-main-icon" id="confirmModalIcon"></i>
+      </div>
+
+      <h3 id="confirmModalTitle" style="font-family: var(--font-display); font-size: 1.45rem; color: #ffffff; margin-bottom: 0.5rem;">Confirm Action</h3>
+      
+      <!-- Item highlight pill tag -->
+      <div id="confirmModalItem" style="display: none; background: rgba(239, 68, 68, 0.12); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 999px; padding: 0.3rem 1rem; font-size: 0.85rem; font-weight: 600; margin: 0 auto 0.85rem auto; max-width: 95%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+      </div>
+
+      <p id="confirmModalMessage" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; margin-bottom: 1.75rem;">
+        Are you sure you want to proceed? This action cannot be undone.
+      </p>
+
+      <div style="display: flex; gap: 0.75rem; justify-content: center;">
+        <button type="button" class="btn btn-secondary" id="btnModalCancel" style="flex: 1; padding: 0.75rem; font-size: 0.9rem;">
+          Cancel
+        </button>
+        <button type="button" class="btn btn-danger btn-delete-confirm" id="btnModalConfirm" style="flex: 1.25; padding: 0.75rem; font-size: 0.9rem;">
+          <i class="fa-solid fa-trash-can"></i> Yes, Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Supabase JS Client SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-service.js"></script>
+
+  <!-- Firebase compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-service.js?v=20261217_qa_auth"></script>
+
+  <!-- Admin Controller -->
+  <script src="js/admin.js?v=20261217_admin_launch1"></script>
+</body>
+</html>

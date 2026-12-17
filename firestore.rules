@@ -1,0 +1,109 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'luciferweddingsdevelop@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    match /site_stats/{documentId} {
+      allow read: if documentId == 'analytics';
+      allow create: if documentId == 'analytics'
+        && request.resource.data.keys().hasOnly(['totalViews'])
+        && request.resource.data.totalViews == 1;
+      allow update: if documentId == 'analytics'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['totalViews'])
+        && resource.data.totalViews is int
+        && request.resource.data.totalViews == resource.data.totalViews + 1;
+    }
+
+    match /live_presence/{presenceId} {
+      allow read: if true;
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasOnly(['ownerUid', 'lastActive'])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.lastActive is int;
+      allow update: if isSignedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['ownerUid', 'lastActive'])
+        && request.resource.data.lastActive is int;
+      allow delete: if isSignedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    match /wedding_inquiries/{inquiryId} {
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasOnly([
+          'id', 'name', 'phone', 'date', 'location', 'carName', 'notes',
+          'status', 'createdAt', 'source', 'company'
+        ])
+        && request.resource.data.keys().hasAll([
+          'name', 'phone', 'date', 'location', 'carName', 'notes',
+          'status', 'createdAt', 'source', 'company'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() <= 40
+        && request.resource.data.status == 'pending'
+        && request.resource.data.source == 'web_portal'
+        && request.resource.data.createdAt is string;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /live_chats/{questionId} {
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasOnly([
+          'name', 'phone', 'message', 'status', 'reply', 'createdAt', 'answeredAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'name', 'phone', 'message', 'status', 'reply', 'createdAt', 'answeredAt'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() <= 40
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 2000
+        && request.resource.data.status == 'pending'
+        && request.resource.data.reply == ''
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.answeredAt == null;
+      allow read: if isAdmin();
+      allow update: if isAdmin()
+        && resource.data.status in ['pending', 'new']
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['reply', 'status', 'answeredAt'])
+        && request.resource.data.reply is string
+        && request.resource.data.reply.size() > 0
+        && request.resource.data.reply.size() <= 2000
+        && request.resource.data.status == 'answered'
+        && request.resource.data.answeredAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    match /public_qa/{questionId} {
+      allow read: if resource.data.published == true;
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly([
+          'question', 'answer', 'published', 'createdAt'
+        ])
+        && request.resource.data.question is string
+        && request.resource.data.answer is string
+        && request.resource.data.published == true
+        && request.resource.data.createdAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    match /site_settings/{documentId} {
+      allow read: if documentId == 'monetization';
+      allow write: if isAdmin();
+    }
+  }
+}
